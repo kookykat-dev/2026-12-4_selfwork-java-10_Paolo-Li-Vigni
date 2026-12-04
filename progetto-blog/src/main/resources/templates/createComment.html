@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+    <title th:text="${title}">Title</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12 my-5 d-flex justify-content-center align-items-center">
+                <span class="h1">Aggiungi un Commento</span>
+            </div>
+            <div class="col-12 my-5">
+                <form th:action="@{/comments}" method="POST" th:object="${comment}">
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input id="email" type="email" class="form-control" th:field="*{email}" placeholder="utente@mail.com" maxlength="100" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Data (YYYYMMDD)</label>
+                            <input id="date" type="text" class="form-control" th:field="*{date}" placeholder="20261202" maxlength="8">
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="post" class="form-label">Post di riferimento</label>
+                            <select id="post" class="form-control" th:field="*{post}" required>
+                                <option value="">-- Seleziona un post --</option>
+                                <option th:each="post : ${posts}" 
+                                        th:value="${post.id}" 
+                                        th:text="${post.title}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="body" class="form-label">Commento</label>
+                            <textarea id="body" class="form-control" rows="3" th:field="*{body}" placeholder="Scrivi il tuo commento..." maxlength="200" required></textarea>
+                        </div>
+                        <div class="col-12 my-5 d-flex justify-content-around align-items-center">
+                            <button type="submit" class="btn btn-success">Salva</button>
+                            <button type="reset" class="btn btn-danger">Annulla</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>
